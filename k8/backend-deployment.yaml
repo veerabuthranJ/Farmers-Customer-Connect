@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: 022112163860.dkr.ecr.ap-southeast-2.amazonaws.com/backend:latest
+        ports:
+        - containerPort: 5000
+        env:
+          - name: MONGODB_URI
+            value: "mongodb+srv://veerabusiness16_db_user:veerabusiness16@cluster0.jpvav2c.mongodb.net/farmer?retryWrites=true&w=majority&appName=Cluster0"
+          - name: JWT_SECRET
+            value: "veerabusiness16"
+          - name: JWT_EXPIRES_IN
+            value: "7d"
+          - name: ADMIN_SEED_NAME
+            value: "admin"
+          - name: ADMIN_SEED_PASSWORD
+            value: "admin123"
+          - name: SCHEMES_API_URL
+            value: ""
+          - name: PORT
+            value: "5000"
